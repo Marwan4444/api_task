@@ -9,6 +9,7 @@ import '../services/internet_state/internet_state_service_internet_plus_implemen
 import '../../../features/repos/data/sources/local/repo_local_data_source.dart';
 import '../../../features/repos/data/sources/remote/repo_remote_data_source.dart';
 import '../../../features/repos/data/repositories/repo_repository.dart';
+import '../../../features/repos/presentation/cubit/repo_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -45,5 +46,10 @@ void initDI() {
       remoteDataSource: getIt(),
       localDataSource: getIt(),
     ),
+  );
+
+  // MARK: - Features - Repos Presentation Layer
+  getIt.registerFactory<RepoCubit>(
+    () => RepoCubit(repoRepository: getIt()),
   );
 }

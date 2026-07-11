@@ -1,17 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/di/main_di.dart';
 import '../cubit/repo_cubit.dart';
 import '../cubit/repo_state.dart';
 import '../widgets/repo_item_widget.dart';
 
-class RepoListPage extends StatefulWidget {
+class RepoListPage extends StatelessWidget {
   const RepoListPage({super.key});
 
   @override
-  State<RepoListPage> createState() => _RepoListPageState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => getIt<RepoCubit>(),
+      child: const RepoListView(),
+    );
+  }
 }
 
-class _RepoListPageState extends State<RepoListPage> {
+class RepoListView extends StatefulWidget {
+  const RepoListView({super.key});
+
+  @override
+  State<RepoListView> createState() => _RepoListViewState();
+}
+
+class _RepoListViewState extends State<RepoListView> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
 
